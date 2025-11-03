@@ -5,14 +5,10 @@
     <title>Beranda</title>
 </head>
 <body>
-    <h1>Aplikasi MVC Sederhana</h1>
+    <h1>Beranda</h1>
     <nav>
         <a href="index.php?page=home">Home</a> | 
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <a href="index.php?page=logout">Logout</a>
-        <?php else: ?>
-            <a href="index.php?page=login">Login</a>
-        <?php endif; ?>
+        <a href="index.php?page=logout">Logout</a>
     </nav>
     <hr>
     

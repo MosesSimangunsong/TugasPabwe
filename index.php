@@ -1,29 +1,26 @@
 <?php
-// (Task 1b: State and Session)
-// Mulai session di paling atas file.
 session_start();
 
-// Sederhanakan routing berdasarkan parameter 'page'
-// http://localhost/tugas_pabwe/index.php?page=home
-$page = isset($_GET['page']) ? $_GET['page'] : 'home';
+// Default page sekarang 'login'
+$page = isset($_GET['page']) ? $_GET['page'] : 'login';
 
 switch ($page) {
     case 'home':
-        // (Task 1a: Praktek Routing)
+        // Ini adalah halaman 'Hello World' setelah login
         require_once 'controller/HomeController.php';
         $controller = new HomeController();
         $controller->index();
         break;
 
     case 'login':
-        // (Task 1b: Routing untuk Login)
+        // Halaman login
         require_once 'controller/LoginController.php';
         $controller = new LoginController();
-        $controller->index(); // Tampilkan form login
+        $controller->index();
         break;
 
     case 'proses_login':
-        // (Task 1b: Routing untuk proses data login)
+        // Proses data login
         require_once 'controller/LoginController.php';
         $controller = new LoginController();
         $controller->prosesLogin();
@@ -35,8 +32,23 @@ switch ($page) {
         $controller->logout();
         break;
 
+    // --- RUTE BARU UNTUK REGISTRASI ---
+    case 'register':
+        // Tampilkan form registrasi
+        require_once 'controller/RegisterController.php';
+        $controller = new RegisterController();
+        $controller->index();
+        break;
+        
+    case 'proses_register':
+        // Proses data registrasi
+        require_once 'controller/RegisterController.php';
+        $controller = new RegisterController();
+        $controller->prosesRegister();
+        break;
+    // --- AKHIR RUTE BARU ---
+
     default:
-        // Halaman jika rute tidak ditemukan
         http_response_code(404);
         echo "Halaman tidak ditemukan.";
         break;

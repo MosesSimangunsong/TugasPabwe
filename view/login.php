@@ -7,15 +7,17 @@
 <body>
     <h1>Form Login</h1>
     <nav>
-        <a href="index.php?page=home">Home</a> | 
-        <a href="index.php?page=login">Login</a>
+        <a href="index.php?page=login">Login</a> | 
+        <a href="index.php?page=register">Register</a>
     </nav>
     <hr>
     
     <?php 
-    // Tampilkan pesan error jika ada (dari controller)
     if (isset($error_message)) {
         echo '<p style="color:red;">' . htmlspecialchars($error_message) . '</p>';
+    }
+    if (isset($_GET['register']) && $_GET['register'] == 'success') {
+        echo '<p style="color:green;">Registrasi berhasil! Silakan login.</p>';
     }
     ?>
 
@@ -32,5 +34,7 @@
             <button type="submit">Login</button>
         </div>
     </form>
+    <hr>
+    <p>Belum punya akun? <a href="index.php?page=register">Daftar di sini</a></p>
 </body>
 </html>
